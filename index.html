@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket ANNA — Cricket Insights</title>
+  <meta name="description" content="Daily IPL, T20, ODI & Test match previews and pitch notes from Cricket ANNA on Telegram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '5844186262473163');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root {
+      --bg: #070d12;
+      --card: #0e1821;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f7fa;
+      --muted: #9eb0bf;
+      --accent: #18d26e;
+      --tg: #24a1de;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Background Effects */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-orb {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24, 210, 110, 0.16) 0%, transparent 70%);
+      top: -120px;
+      right: -120px;
+      filter: blur(40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Main Container */
+    .screen {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      width: 100%;
+      max-width: 880px;
+      background: rgba(14, 24, 33, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Left: Portrait */
+    .media-side {
+      position: relative;
+      min-height: 440px;
+      background: #13212c;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 36px 22px 20px;
+      background: linear-gradient(to top, rgba(7, 13, 18, 0.92), transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .caption-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .caption-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Right: Content */
+    .content-side {
+      padding: 42px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(24, 210, 110, 0.1);
+      border: 1px solid rgba(24, 210, 110, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(24, 210, 110, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(24, 210, 110, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(24, 210, 110, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(24, 210, 110, 0); }
+    }
+
+    .headline {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 4.5vw, 44px);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .headline .accent {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 38ch;
+    }
+
+    .subtitle strong {
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #d6e2ec;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    /* CTA Button */
+    .cta-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      background: linear-gradient(135deg, #28a8e8, #1b88c9);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(36, 161, 222, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(36, 161, 222, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .tg-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .arrow-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-btn:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    .fine-print {
+      width: 100%;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .disclaimer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #6c7f90;
+      text-align: center;
+    }
+
+    /* Responsive (Mobile) */
+    @media (max-width: 768px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+      }
+
+      .media-side {
+        min-height: 290px;
+        max-height: 320px;
+      }
+
+      .content-side {
+        padding: 28px 22px;
+      }
+
+      .headline {
+        font-size: 30px;
+      }
+
+      .subtitle {
+        font-size: 14.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Meta Pixel Noscript Fallback -->
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=5844186262473163&ev=PageView&noscript=1"
+      alt=""
+    />
+  </noscript>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb" aria-hidden="true"></div>
+
+  <main class="screen">
+    <section class="hero-card">
+      <!-- Left: Portrait -->
+      <div class="media-side">
+        <img
+          src="profile.jpg"
+          alt="Cricket ANNA"
+          class="portrait-img"
+        />
+        <div class="media-caption">
+          <span class="caption-tag">Official Channel</span>
+          <span class="caption-name">Cricket ANNA</span>
+        </div>
+      </div>
+
+      <!-- Right: Content & CTA -->
+      <div class="content-side">
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          Free Telegram Channel
+        </div>
+
+        <h1 class="headline">
+          Smarter <span class="accent">Cricket</span> Reads.
+        </h1>
+
+        <p class="subtitle">
+          Daily IPL, T20, ODI &amp; Test pitch notes and match previews — direct from <strong>Cricket ANNA</strong>.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Pitch Notes</span>
+          <span class="tag">Form Stats</span>
+          <span class="tag">Match Alerts</span>
+        </div>
+
+        <a
+          href="https://t.me/+6CJkJgU6OetmMWZl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn tg-link"
+        >
+          <svg class="tg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.944 4.186a1.1 1.1 0 0 0-1.158-.19L2.58 11.27a1.05 1.05 0 0 0 .06 1.98l4.71 1.56 1.84 5.79a1 1 0 0 0 1.66.4l2.75-2.66 4.78 3.52a1.08 1.08 0 0 0 1.7-.64l2.68-15.9a1.08 1.08 0 0 0-.816-1.134ZM9.36 14.37l8.22-5.41c.26-.17.52.17.3.39l-6.64 6.53-.34 3.19-1.17-3.68a1 1 0 0 0-.37-1.02Z" />
+          </svg>
+          <span>Join Free on Telegram</span>
+          <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <p class="fine-print">Free forever &middot; No spam &middot; Leave anytime</p>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      &copy; <span id="year">2026</span> Cricket ANNA &middot; For sports info &amp; entertainment only.
+    </p>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Auto-update copyright year
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Track Telegram CTA clicks in Meta Pixel as a 'Lead' event
+      const tgLinks = document.querySelectorAll(".tg-link");
+      tgLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (typeof window.fbq === "function") {
+            window.fbq("track", "Lead", {
+              content_name: "Join Free Telegram Channel",
+              content_category: "Cricket Insights"
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
